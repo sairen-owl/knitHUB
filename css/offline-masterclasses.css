@@ -1,0 +1,67 @@
+/* Hero-секция очных МК */
+.mc-hero {
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/img/offline-masterclass-bg.png') center/cover no-repeat;
+    height: 506px; display: flex; align-items: flex-end; padding-bottom: 80px; box-sizing: border-box;
+}
+.mc-hero .container { width: 100%; text-align: left !important; }
+.mc-hero__title {
+    font-family: 'Montserrat Alternates', sans-serif; font-weight: 800; font-size: 80px;
+    color: #F2E9E4; text-transform: uppercase; margin: 0; line-height: 1.1; display: block; width: 100%;
+}
+
+/* Расписание и контент */
+.schedule-main { padding-top: 0; padding-bottom: 200px; flex: 1; }
+
+.schedule-date {
+    font-family: 'Montserrat Alternates', sans-serif; font-weight: 800; font-size: 100px;
+    color: var(--color-primary); text-transform: uppercase; text-align: right;
+    margin-top: 110px; margin-bottom: 15px; line-height: 1;
+}
+.schedule-date:first-child { margin-top: 110px; }
+
+.date-divider {
+    width: 1310px; height: 1px; background-color: rgba(74, 78, 105, 0.3);
+    margin: 0 auto 40px; display: block;
+}
+
+.event-row {
+    display: flex; align-items: flex-end; padding-bottom: 40px;
+    margin-bottom: 40px; border-bottom: 1px solid rgba(74, 78, 105, 0.3);
+}
+.event-row.last-row { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.event-left { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+.event-time {
+    font-family: 'Century Gothic', sans-serif; font-size: 26px; color: var(--color-dark);
+    margin-bottom: 15px; opacity: 0.8;
+}
+.event-title {
+    font-family: 'Montserrat Alternates', sans-serif; font-weight: 800; font-size: 40px;
+    color: #22223B; text-transform: uppercase; line-height: 1.2; margin: 0;
+}
+
+.event-right {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 15px;
+    min-width: 280px; justify-content: flex-end;
+}
+.event-status {
+    font-family: 'Century Gothic', sans-serif; font-size: 20px;
+    color: var(--color-dark); opacity: 0.7; margin-bottom: 5px;
+}
+
+.btn-signup {
+    background: transparent; border: 1px solid var(--color-primary); border-radius: 50px;
+    padding: 12px 30px; font-family: 'Century Gothic', sans-serif; font-size: 18px;
+    color: var(--color-primary); cursor: pointer; transition: all 0.3s;
+    text-transform: lowercase; min-width: 200px; text-align: center;
+}
+.btn-signup:hover { background-color: var(--color-primary); color: var(--color-light); }
+.btn-signup.disabled { border-color: #ccc; color: #ccc; cursor: default; pointer-events: none; }
+
+@media (max-width: 1300px) { .date-divider { width: 100%; } }
+@media (max-width: 1024px) {
+    .schedule-date { font-size: 70px; margin-top: 60px; }
+    .event-title { font-size: 32px; }
+    .event-row { flex-direction: column; gap: 20px; }
+    .event-right { align-items: flex-start; width: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
+}

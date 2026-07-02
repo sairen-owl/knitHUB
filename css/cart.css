@@ -1,0 +1,151 @@
+/* Общие настройки корзины */
+.cart-page {
+    background-color: #F5F0EB; min-height: 100vh; padding-top: 110px;
+    font-family: 'Century Gothic', sans-serif; padding-bottom: 80px;
+}
+.cart-container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+
+.cart-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 40px; border-bottom: 1px solid #D1CFCB; padding-bottom: 20px;
+}
+.page-title {
+    font-family: 'Montserrat Alternates', sans-serif !important; font-weight: 800 !important;
+    font-size: 60px !important; color: #9A8C98; text-transform: uppercase; margin: 0; line-height: 1;
+}
+.cart-info { display: flex; align-items: center; gap: 30px; margin-bottom: 15px; }
+.items-count { font-size: 20px; color: #4A4E69; }
+
+.btn-clear-cart {
+    background: none; border: 1px solid #D1CFCB; border-radius: 50px; padding: 10px 25px;
+    font-family: 'Century Gothic', sans-serif; font-size: 16px; color: #4A4E69;
+    cursor: pointer; transition: all 0.3s;
+}
+.btn-clear-cart:hover { background: #4A4E69; color: #F2E9E4; border-color: #4A4E69; }
+
+.cart-content { display: grid; grid-template-columns: 1fr 380px; gap: 60px; }
+
+/* Список товаров */
+.cart-items-list { display: flex; flex-direction: column; gap: 30px; }
+.cart-item {
+    display: flex; align-items: center; padding-bottom: 30px;
+    border-bottom: 1px solid #E0E0E0; position: relative;
+}
+.item-image {
+    width: 140px; height: 140px; border-radius: 20px; overflow: hidden;
+    background-color: #F2E9E4; flex-shrink: 0;
+}
+.item-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.item-details { margin-left: 30px; flex-grow: 1; }
+.item-name {
+    font-family: 'Montserrat Alternates', sans-serif; font-weight: 700;
+    font-size: 20px; color: #22223B; margin: 0 0 5px 0; line-height: 1.2;
+}
+.item-desc { font-size: 14px; color: #888; margin: 0; }
+
+.item-controls { margin: 0 40px; }
+.quantity-selector {
+    display: flex; align-items: center; border: 1px solid #D1CFCB;
+    border-radius: 50px; padding: 5px 15px; background: #F2E9E4;
+}
+.qty-btn { background: none; border: none; font-size: 20px; color: #4A4E69; cursor: pointer; padding: 0 10px; }
+.quantity-selector input {
+    width: 30px; text-align: center; border: none; font-family: 'Century Gothic', sans-serif;
+    font-size: 18px; color: #22223B; outline: none;
+}
+
+.item-price {
+    font-family: 'Montserrat Alternates', sans-serif; font-weight: 800;
+    font-size: 24px; color: #22223B; min-width: 100px; text-align: right;
+}
+.btn-remove-item {
+    position: absolute; right: 0; top: 0; background: none; border: none;
+    font-size: 24px; color: #9A8C98; cursor: pointer; transition: color 0.2s;
+}
+.btn-remove-item:hover { color: #d9534f; }
+
+/* Итоги заказа (правая колонка) */
+.cart-summary-wrapper { position: sticky; top: 130px; height: fit-content; }
+.cart-summary-card {
+    background-color: #9A8C98; border-radius: 40px; padding: 40px;
+    color: #F2E9E4; box-shadow: 0 10px 30px rgba(154, 140, 152, 0.3);
+}
+.summary-row {
+    display: flex; justify-content: space-between; font-size: 18px;
+    margin-bottom: 15px; font-family: 'Century Gothic', sans-serif;
+}
+.summary-value { font-weight: bold; }
+.summary-divider { height: 1px; background-color: rgba(242, 233, 228, 0.3); margin: 20px 0; }
+.summary-row.total {
+    font-family: 'Montserrat Alternates', sans-serif; font-weight: 800;
+    font-size: 22px; text-transform: uppercase; margin-bottom: 30px;
+}
+
+.checkout-section { margin-top: 20px; }
+.delivery-link {
+    font-size: 14px; color: #F2E9E4; text-decoration: underline; cursor: pointer;
+    margin-bottom: 20px; opacity: 0.9; transition: opacity 0.2s; display: block;
+}
+.delivery-link:hover { opacity: 1; }
+
+.btn-checkout-big {
+    width: 100%; background-color: #F2E9E4; border: none; color: #22223B;
+    padding: 20px; border-radius: 50px; font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: 1px;
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-checkout-big:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+/* Модальное окно адреса */
+.modal-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(34, 34, 59, 0.6); z-index: 3000;
+    justify-content: center; align-items: center;
+}
+.address-modal-box {
+    background-color: #F5F0EB; width: 900px; max-width: 90%; border-radius: 40px;
+    padding: 60px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+.modal-title-dark {
+    font-family: 'Montserrat Alternates', sans-serif; font-weight: 800;
+    font-size: 40px; color: #22223B; text-transform: uppercase; margin: 0 0 40px 0;
+}
+.address-form { display: flex; flex-direction: column; gap: 30px; }
+.form-row { display: flex; gap: 20px; }
+.input-group-large { flex: 2; display: flex; flex-direction: column; gap: 10px; }
+.input-group-small { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+.address-form label { font-size: 14px; color: #888; font-family: 'Century Gothic', sans-serif; }
+.address-form input {
+    background-color: #F2E9E4; border: 1px solid #D1CFCB; border-radius: 20px;
+    padding: 15px 20px; font-family: 'Century Gothic', sans-serif; font-size: 18px;
+    color: #22223B; outline: none; transition: border-color 0.3s;
+}
+.address-form input:focus { border-color: #9A8C98; }
+
+.modal-buttons { display: flex; justify-content: center; margin-top: 20px; }
+.btn-save-address-only {
+    background-color: #4A4E69; color: #F2E9E4; border: none; border-radius: 50px;
+    padding: 15px 60px; font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700; font-size: 18px; text-transform: uppercase;
+    cursor: pointer; transition: opacity 0.3s;
+}
+.btn-save-address-only:hover { opacity: 0.9; }
+.btn-close-modal {
+    position: absolute; top: 30px; right: 30px; background: none; border: none;
+    font-size: 30px; color: #9A8C98; cursor: pointer;
+}
+
+.empty-cart-msg { text-align: center; padding: 100px 0; font-size: 24px; color: #666; }
+.btn-go-shop {
+    display: inline-block; margin-top: 20px; padding: 15px 30px;
+    background: #4A4E69; color: #F2E9E4; text-decoration: none;
+    border-radius: 50px; font-weight: bold;
+}
+
+@media (max-width: 1024px) {
+    .cart-content { grid-template-columns: 1fr; }
+    .cart-summary-wrapper { position: static; margin-top: 40px; }
+    .form-row { flex-direction: column; }
+}

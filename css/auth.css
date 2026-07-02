@@ -1,0 +1,130 @@
+/* Базовые стили модалки */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(34, 34, 59, 0.8); backdrop-filter: blur(8px);
+    z-index: 2000; display: flex; justify-content: center; align-items: center;
+    opacity: 0; visibility: hidden; transition: all 0.3s ease;
+}
+.modal-overlay.active { opacity: 1; visibility: visible; }
+
+.auth-modal {
+    width: 100%; max-width: 1280px; height: 626px; position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5); transform: translateY(20px);
+    transition: transform 0.3s ease, background-color 0.3s;
+    overflow: hidden; display: flex; background-color: #22223B; color: #F2E9E4;
+}
+@media (max-width: 1300px) { 
+    .auth-modal { width: 95%; height: auto; min-height: 600px; flex-direction: column; } 
+    .auth-image { height: 200px; width: 100% !important; }
+    .auth-forms-wrapper { padding: 40px; width: 100%; }
+}
+.modal-overlay.active .auth-modal { transform: translateY(0); }
+
+.modal-close {
+    position: absolute; top: 25px; right: 30px; background: none; border: none;
+    font-size: 24px; cursor: pointer; opacity: 0.6; z-index: 10; color: inherit;
+}
+.modal-close:hover { opacity: 1; }
+
+.auth-content { display: flex; width: 100%; height: 100%; }
+.auth-image { width: 470px; flex-shrink: 0; position: relative; background-color: #ccc; }
+.auth-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.auth-forms-wrapper {
+    flex-grow: 1; padding: 40px 80px; display: flex; flex-direction: column; overflow-y: auto;
+}
+
+.auth-title {
+    font-family: var(--font-heading); font-weight: 800; font-size: 64px;
+    text-transform: uppercase; text-align: left; line-height: 1; margin-bottom: 30px;
+}
+
+.auth-form { display: none; animation: fadeIn 0.4s ease; width: 100%; }
+.auth-form.active-form { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Поля ввода и формы */
+.form-group { margin-bottom: 20px; position: relative; width: 100%; }
+.form-row { display: flex; gap: 30px; width: 100%; margin-bottom: 20px; }
+.form-row .form-group { flex: 1; margin-bottom: 0; }
+
+.form-label {
+    display: block; font-family: var(--font-body); font-size: 16px;
+    margin-bottom: -10px; opacity: 0.8; color: inherit; 
+}
+
+.form-input {
+    width: 100%; background: transparent; border: none;
+    border-bottom: 1px solid rgba(242, 233, 228, 0.3);
+    padding: 8px 0; font-family: var(--font-body); font-size: 18px;
+    color: #F2E9E4; transition: border-color 0.3s; margin-bottom: 0;
+}
+.form-input:focus { outline: none; border-bottom-color: #F2E9E4; }
+
+.checkbox-group { display: flex; align-items: center; margin-top: 10px; margin-bottom: 30px; }
+.checkbox-label {
+    display: flex; align-items: center; gap: 15px; font-size: 14px;
+    color: inherit; cursor: pointer; opacity: 0.9;
+}
+.checkbox-label input { display: none; }
+.checkmark {
+    width: 20px; height: 20px; border: 1px solid currentColor;
+    display: inline-block; position: relative; flex-shrink: 0;
+}
+.checkbox-label input:checked + .checkmark::after {
+    content: ''; position: absolute; left: 6px; top: 2px;
+    width: 5px; height: 10px; border: solid currentColor;
+    border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
+.btn-auth {
+    display: block; margin: 0 auto 20px; padding: 0; border: none; border-radius: 50px;
+    font-family: var(--font-body); font-size: 16px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; letter-spacing: 1px; text-align: center;
+    height: 50px; line-height: 50px; margin-top: 60px;
+}
+
+.auth-switcher { text-align: center; font-size: 16px; color: inherit; opacity: 0.8; margin-bottom: -12px;}
+.auth-switcher a { color: inherit; text-decoration: underline; text-underline-offset: 4px; margin-left: 5px; }
+.auth-switcher a:hover { opacity: 1; }
+
+/* Стили авторизации (Темная тема) */
+.auth-modal:not(.modal-register) .btn-auth { width: 190px; background-color: #4A4E69; color: #F2E9E4; }
+.auth-modal:not(.modal-register) .btn-auth:hover { background-color: #5d6285; }
+.auth-modal:not(.modal-register) .auth-title { color: rgba(242, 233, 228, 0.3); margin-bottom: 50px; }
+
+/* Стили регистрации (Светлая тема) */
+.auth-modal.modal-register { background-color: #6B6F8D; color: #F2E9E4; }
+.auth-modal.modal-register .auth-title { color: #22223B; opacity: 1; margin-bottom: 25px; }
+
+.auth-modal.modal-register .form-input {
+    border-bottom-color: rgba(242, 233, 228, 0.5); color: #F2E9E4; padding: 6px 0;
+}
+.auth-modal.modal-register .form-input:focus { border-bottom-color: #F2E9E4; }
+.auth-modal.modal-register .form-input::placeholder { color: rgba(242, 233, 228, 0.5); }
+
+.auth-modal.modal-register .form-label { color: #F2E9E4; opacity: 0.9; margin-bottom: -8px; }
+.auth-modal.modal-register .checkbox-label { color: #F2E9E4; }
+.auth-modal.modal-register .checkmark { border-color: #F2E9E4; }
+.auth-modal.modal-register .checkbox-label input:checked + .checkmark::after { border-color: #F2E9E4; }
+.auth-modal.modal-register .checkbox-group { margin-top: 5px; margin-bottom: 20px; }
+
+.auth-modal.modal-register .btn-auth {
+    width: 365px; background-color: #22223B; color: #F2E9E4;
+    margin-bottom: 12px; margin-top: 35px; height: 48px; line-height: 48px;
+}
+
+/* Адаптивные ряды для регистрации */
+.form-row-triple { display: flex; gap: 25px; width: 100%; margin-bottom: 25px; }
+.form-row-triple .form-group { flex: 1; margin-bottom: 0; }
+
+.auth-modal.modal-register .form-row { margin-bottom: 25px; gap: 35px; }
+
+@media (max-width: 768px) {
+    .form-row-triple { flex-direction: column; gap: 0; margin-bottom: 20px; }
+    .form-row-triple .form-group { margin-bottom: 20px; }
+    
+    .auth-modal.modal-register .form-row { flex-direction: column; gap: 0; margin-bottom: 20px; }
+    .auth-modal.modal-register .form-row .form-group { margin-bottom: 20px; }
+    .auth-modal.modal-register .btn-auth { width: 100%; }
+}

@@ -1,0 +1,93 @@
+/* Hero-секция мастер-классов */
+.mc-hero {
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/img/masterclass-bg.png') center/cover no-repeat;
+    height: 506px; display: flex; align-items: flex-end; padding-bottom: 80px; box-sizing: border-box;
+}
+.mc-hero .container { width: 100%; text-align: left !important; }
+.mc-hero__title {
+    font-family: 'Montserrat Alternates', sans-serif; font-weight: 800; font-size: 80px;
+    color: #F2E9E4; text-transform: uppercase; margin: 0; line-height: 1.1; display: block; width: 100%;
+}
+
+/* Основной контент и фильтры */
+.mc-main { padding-top: 60px; padding-bottom: 60px; flex: 1; }
+.filter-section { margin-bottom: 50px; position: relative; width: fit-content; }
+
+.custom-select-trigger {
+    display: inline-flex; align-items: center; justify-content: space-between;
+    border: 1px solid var(--color-dark); border-radius: 30px; padding: 14px 30px;
+    font-size: 18px; cursor: pointer; background: transparent; color: var(--color-dark);
+    min-width: 280px; user-select: none; font-family: var(--font-body);
+}
+.custom-select-trigger:hover { background-color: rgba(0,0,0,0.03); }
+.custom-select-trigger i { margin-left: 20px; font-size: 14px; transition: transform 0.3s; color: var(--color-dark); }
+.custom-select-trigger.open i { transform: rotate(180deg); }
+
+.filter-options {
+    position: absolute; top: 110%; left: 0; width: 100%; background: white;
+    border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden;
+    opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s;
+    z-index: 50; border: 1px solid #eee;
+}
+.filter-options.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.filter-option {
+    padding: 15px 30px; cursor: pointer; font-size: 16px; border-bottom: 1px solid #f5f5f5; transition: 0.2s;
+}
+.filter-option:last-child { border-bottom: none; }
+.filter-option:hover { background-color: #fafafa; color: var(--color-primary); }
+.filter-option.active { font-weight: bold; color: var(--color-primary); background-color: #f9f9f9; }
+
+/* Сетка карточек */
+.grid-container {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+    margin-bottom: 60px; justify-content: center;
+}
+.card {
+    background-color: var(--color-light); border: 1px solid var(--color-accent);
+    border-radius: 30px; width: 400px; height: 416px; position: relative;
+    display: flex; flex-direction: column; overflow: hidden; cursor: pointer;
+    transition: box-shadow 0.3s;
+}
+.card:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+.card-img-wrapper {
+    height: 260px; width: 100%; display: flex; align-items: center;
+    justify-content: center; padding: 20px; margin-top: 20px;
+}
+.card-img-wrapper img { max-height: 100%; max-width: 100%; object-fit: contain; }
+
+.heart-btn {
+    position: absolute; top: 25px; right: 25px; font-size: 24px; color: var(--color-accent);
+    background: transparent; border: none; cursor: pointer; z-index: 10;
+    transition: all 0.3s; display: flex; align-items: center; justify-content: center;
+}
+.heart-btn.active { color: var(--color-primary); }
+.heart-btn:hover { transform: scale(1.1); }
+
+.card-info { padding: 0 40px 40px; display: flex; flex-direction: column; justify-content: flex-end; flex: 1; }
+.card-title {
+    font-family: 'Montserrat Alternates', sans-serif; font-weight: 800; font-size: 28px;
+    line-height: 1.2; text-transform: uppercase; margin-bottom: 15px; color: var(--color-primary);
+}
+.card-difficulty { font-family: 'Century Gothic', sans-serif; font-size: 20px; color: var(--color-primary); font-style: normal; }
+
+/* Пагинация */
+.pagination { display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 20px; }
+.page-btn { background: none; border: none; cursor: pointer; color: var(--color-dark); font-size: 18px; padding: 10px; transition: 0.3s; }
+.page-btn:hover { color: var(--color-primary); }
+.page-btn:disabled { opacity: 0.3; cursor: default; }
+
+.page-dot {
+    width: 10px; height: 10px; border-radius: 50%; background-color: transparent;
+    border: 1px solid var(--color-dark); cursor: pointer; transition: all 0.3s;
+}
+.page-dot.active { background-color: var(--color-dark); transform: scale(1.2); }
+.page-dot:hover:not(.active) { background-color: rgba(0,0,0,0.1); }
+
+@media (max-width: 1300px) { .grid-container { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) {
+    .grid-container { grid-template-columns: 1fr; }
+    .card { width: 100%; max-width: 400px; margin: 0 auto; }
+    .mc-hero__title { font-size: 48px; }
+}

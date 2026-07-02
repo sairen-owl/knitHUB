@@ -1,0 +1,102 @@
+/* Hero-блок магазина */
+.shop-hero {
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('/img/shop-bg.png') center/cover no-repeat;
+    height: 506px; display: flex; align-items: flex-end; padding-bottom: 80px; box-sizing: border-box;
+}
+.shop-hero .container { width: 100%; text-align: left !important; }
+.shop-hero__title {
+    font-family: 'Montserrat Alternates', sans-serif; font-weight: 800; font-size: 80px;
+    color: #F2E9E4; text-transform: uppercase; margin: 0; line-height: 1.1; display: block; width: 100%;
+}
+
+/* Секция фильтров */
+.shop-controls { background-color: var(--color-light); margin-top: 120px; padding: 40px 0; }
+.shop-controls__container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.filters-wrapper { display: flex; gap: 15px; flex-wrap: wrap; align-items: center; flex: 1; min-width: 0; }
+
+.reset-filters-btn {
+    background-color: #9A8C98; color: #F2E9E4; border: none; width: 254px; height: 53px;
+    border-radius: 50px; font-family: 'Century Gothic', sans-serif; font-size: 22px;
+    cursor: pointer; transition: opacity 0.3s; flex-shrink: 0;
+}
+.reset-filters-btn:hover { opacity: 0.9; }
+
+.filter-dropdown { position: relative; }
+.filter-btn {
+    background: transparent; border: 1px solid #4A4E69; color: #4A4E69; height: 53px;
+    padding: 0 25px; border-radius: 50px; font-family: 'Century Gothic', sans-serif; font-size: 22px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.3s;
+}
+.filter-arrow-icon { width: 12px; height: 8px; display: block; }
+.filter-btn.active { background-color: #4A4E69; color: #F2E9E4; border-color: #4A4E69; }
+.filter-btn:hover { background-color: rgba(74, 78, 105, 0.05); }
+.filter-btn.active:hover { background-color: #3b3e56; }
+
+.filter-menu {
+    display: none; position: absolute; top: 100%; left: 0; margin-top: 10px; background: #fff;
+    border: 1px solid #eee; border-radius: 10px; padding: 10px; min-width: 150px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); z-index: 10;
+}
+.filter-dropdown:hover .filter-menu { display: block; }
+.filter-menu label { display: block; padding: 5px 10px; cursor: pointer; font-family: 'Century Gothic', sans-serif; font-size: 16px; color: #22223B; }
+.filter-menu label:hover { background-color: #f5f5f5; }
+
+/* Сетка товаров */
+.shop-products { background-color: var(--color-light); padding-bottom: 80px; }
+.products-grid { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 30px; margin-bottom: 60px; }
+.product-card {
+    width: calc(25% - 22.5px); min-width: 280px; height: 500px; background-color: #F2E9E4;
+    border: 1px solid #9A8C98; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; margin-bottom: 0;
+}
+.product-card__image { width: 100%; height: 240px; flex-shrink: 0; background-position: center bottom; background-repeat: no-repeat; background-size: contain; margin-top: 30px; }
+.product-card__content { flex-grow: 1; display: flex; flex-direction: column; padding: 0 30px; box-sizing: border-box; }
+.text-group { display: flex; flex-direction: column; }
+.product-card__price { font-family: 'Montserrat Alternates', sans-serif; font-weight: 600; font-size: 28px; color: #4A4E69; margin: 0; line-height: 1.2; margin-top: 0; }
+.product-card__name { font-family: 'Century Gothic', sans-serif; font-weight: 400; font-size: 22px; color: #22223B; line-height: 26px; margin: 0; margin-top: 12px; }
+.product-card__desc { font-family: 'Century Gothic', sans-serif; font-weight: 400; font-size: 16px; color: #4A4E69; margin: 0; line-height: 1.4; margin-top: 8px; }
+
+.product-card__btn {
+    width: 100%; max-width: 220px; height: 53px; background-color: #4A4E69; color: #F2E9E4;
+    border: none; border-radius: 50px; font-family: 'Century Gothic', sans-serif; font-size: 22px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 13px;
+    margin-top: auto; margin-bottom: 26px; align-self: center; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.product-card__btn:hover { background-color: #5c6185; box-shadow: 0 6px 12px rgba(74, 78, 105, 0.3); }
+.product-card__btn:active { box-shadow: 0 2px 4px rgba(74, 78, 105, 0.2); background-color: #4A4E69; }
+.btn-icon { width: 27px; height: 27px; filter: brightness(0) invert(1); }
+.product-card__btn--in-cart { background-color: #9A8C98; cursor: default; transform: none !important; box-shadow: none !important; }
+.product-card__btn--disabled { background-color: #8A8A98; cursor: not-allowed; opacity: 0.8; transform: none !important; box-shadow: none !important; }
+
+/* Пагинация */
+.pagination { margin-top: 62px; display: flex; align-items: center; justify-content: center; gap: 20px; width: 214px; margin-left: auto; margin-right: auto; }
+.pagination__arrow { background: transparent; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; }
+.pagination__dots { display: flex; gap: 12px; align-items: center; }
+.pagination__dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #4A4E69; background: transparent; cursor: pointer; }
+.pagination__dot--active { background-color: #4A4E69; border-color: #4A4E69; }
+
+/* Фиксированная корзина */
+.fixed-cart-link { position: fixed; bottom: 80px; right: 80px; z-index: 1000; text-decoration: none; display: block; }
+.fixed-cart {
+    width: 78px; height: 78px; background-color: #4A4E69; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(74, 78, 105, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer; position: relative;
+}
+.fixed-cart-link:hover .fixed-cart { transform: scale(1.05); box-shadow: 0 15px 30px rgba(74, 78, 105, 0.4); }
+.fixed-cart__icon { width: 40px; height: 40px; filter: brightness(0) invert(1); pointer-events: none; }
+.fixed-cart__count {
+    position: absolute; top: -5px; right: -5px; background-color: #F2E9E4; color: #4A4E69;
+    width: 24px; height: 24px; border-radius: 50%; font-family: 'Century Gothic', sans-serif;
+    font-size: 14px; font-weight: bold; display: none; align-items: center; justify-content: center;
+}
+.fixed-cart__count.active { display: flex; }
+
+.item-image { width: 140px; height: 140px; border-radius: 20px; overflow: hidden; background-color: #fff; flex-shrink: 0; }
+.item-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Адаптивность */
+@media (max-width: 1300px) { .products-grid { grid-template-columns: repeat(3, 280px); } }
+@media (max-width: 1000px) {
+    .products-grid { grid-template-columns: repeat(2, 280px); }
+    .fixed-cart { bottom: 20px; right: 20px; }
+}
